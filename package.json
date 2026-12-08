@@ -37,7 +37,7 @@
   "homepage": "https://github.com/AppiumTestDistribution/appium-interceptor-plugin#readme",
   "license": "ISC",
   "peerDependencies": {
-    "appium": "^3.0.1"
+    "appium": "^3.0.1 || ^4.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.3",

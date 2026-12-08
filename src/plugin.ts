@@ -160,9 +160,9 @@ export class AppiumInterceptorPlugin extends BasePlugin {
   async createSession(
     next: () => any,
     driver: any,
-    jwpDesCaps: any,
-    jwpReqCaps: any,
-    caps: ISessionCapability,
+    jwpDesCapsOrCaps: any,
+    jwpReqCaps?: any,
+    caps?: ISessionCapability,
   ) {
     const response = await next();
 
@@ -172,7 +172,8 @@ export class AppiumInterceptorPlugin extends BasePlugin {
       return response;
     }
 
-    const mergedCaps = { ...caps.alwaysMatch, ..._.get(caps, 'firstMatch[0]', {}) };
+    const w3cCaps: ISessionCapability = caps ?? jwpDesCapsOrCaps;
+    const mergedCaps = { ...w3cCaps.alwaysMatch, ..._.get(w3cCaps, 'firstMatch[0]', {}) };
     const startProxyAutomatically = mergedCaps['appium:startProxyAutomatically'] === true;
     const keepProxyAlive = mergedCaps['appium:keepProxyAlive'] === true;
     const [sessionId, sessionCaps] = response.value;
