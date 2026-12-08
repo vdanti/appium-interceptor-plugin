@@ -169,7 +169,7 @@ export async function setupProxyServer(
 export async function cleanUpProxyServer(proxy: Proxy) {
   await proxy.stop();
   // @ts-ignore
-  fs.rmdirSync(proxy.certificatePath, { recursive: true, force: true });
+  fs.rmSync(proxy.certificatePath, { recursive: true, force: true });
 }
 
 function prepareCertificate(sessionId: string, certDirectory: string) {
